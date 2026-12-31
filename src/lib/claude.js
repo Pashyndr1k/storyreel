@@ -16,6 +16,16 @@ const THINKING_HEADROOM = 12000;
 const MAX_OUTPUT_TOKENS = 32000;
 const thinks = (model) => !/haiku/i.test(model || '');
 
+// What to do about a refused key, added to the API's own words. Keys can now
+// expire, and an organization-wide key names no workspace.
+export function keyAdvice(status, detail) {
+  if (status === 401 && !/CORS/i.test(detail))
+    return `${detail} — Anthropic did not accept the API key: it may be mistyped, expired, disabled or deleted. Create a new one at platform.claude.com/keys/api-keys and paste it in Settings.`;
+  if (status === 400 && /workspace/i.test(detail))
+    return `${detail} — this key covers the whole organization. Create one scoped to a single workspace at platform.claude.com/keys/api-keys and paste it in Settings.`;
+  return detail;
+}
+
 async function callClaude(settings, { system, user, maxTokens = 4096, signal }, _retry = false) {
   const model = settings.model;
   const budget = Math.min(MAX_OUTPUT_TOKENS, (_retry ? maxTokens * 2 : maxTokens) + (thinks(model) ? THINKING_HEADROOM * (_retry ? 2 : 1) : 0));
@@ -24,7 +34,8 @@ async function callClaude(settings, { system, user, maxTokens = 4096, signal }, 
     signal,
     headers: {
       'content-type': 'application/json',
-      'x-api-key': settings.apiKey,
+      // the current form for every key type (x-api-key is the legacy fallback)
+      authorization: `Bearer ${settings.apiKey}`,
       'anthropic-version': '2023-06-01',
       'anthropic-dangerous-direct-browser-access': 'true',
     },
@@ -47,7 +58,7 @@ async function callClaude(settings, { system, user, maxTokens = 4096, signal }, 
     } catch {
       /* keep status text */
     }
-    const err = new Error(detail);
+    const err = new Error(keyAdvice(res.status, detail));
     err.status = res.status;
     throw err;
   }

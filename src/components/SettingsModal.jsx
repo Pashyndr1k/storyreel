@@ -372,7 +372,7 @@ export default function SettingsModal({ settings, setSettings, projects = [], st
             <input type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="sk-ant-…" />
             <p className="hint">
               {t('set.apiKeyHint')}{' '}
-              <a href="https://console.anthropic.com/" target="_blank" rel="noreferrer">console.anthropic.com</a>.
+              <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noreferrer" title={t('tip.apiKeyLink')}>platform.claude.com</a>.
             </p>
             <label>{t('set.geminiKey')}</label>
             <input type="password" value={geminiKey} onChange={(e) => setGeminiKey(e.target.value)} placeholder="AIza…" />

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.19.6 — 2026-12-31
+
+- **Ready for the new Anthropic API keys.** StoryReel signs in to Claude the
+  way Anthropic now recommends; existing keys keep working. Settings links
+  to the new keys page, and a refused or expired key gets a message that
+  says what to do.
+
 ## 2.19.5 — 2026-10-19
 
 - **The AI agent can edit everything, comics included.** New agent tools
