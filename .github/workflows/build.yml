@@ -47,12 +47,12 @@ jobs:
       # its own installer independently.
       fail-fast: false
       matrix:
-        # macos-15-intel is x64, macos-14 is Apple Silicon (arm64). We build
+        # macos-15-intel is x64, macos-15 is Apple Silicon (arm64). We build
         # a native dmg on each so ffmpeg-static's single-arch binary matches
         # the target (a universal build can't merge that single-arch binary).
-        # macos-13 was retired Dec 2025; macos-15-intel is the Intel label
+        # macos-13 and macos-14 are retired; macos-15-intel is the Intel label
         # GitHub provides through Aug 2027.
-        os: [windows-latest, macos-15-intel, macos-14]
+        os: [windows-latest, macos-15-intel, macos-15]
     runs-on: ${{ matrix.os }}
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
